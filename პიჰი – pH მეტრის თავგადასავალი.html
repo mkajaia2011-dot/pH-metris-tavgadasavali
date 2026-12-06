@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ka"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>პიჰი – pH მეტრის თავგადასავალი</title>
+<style>
+:root{--bg:#0f1b2d;--ink:#f4f7fb;--mut:#9fb3cc;--card:#1a2b45;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#eaf2fb;--ink:#12233b;--mut:#4d6483;--card:#ffffff}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans Georgian","BPG Nino Mtavruli",system-ui,sans-serif;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:16px}
+h1{font-size:clamp(20px,4vw,30px);margin:6px 0 2px;text-align:center}
+.sub{color:var(--mut);margin:0 0 10px;text-align:center;font-size:14px}
+.stage{width:100%;max-width:760px;background:var(--card);border-radius:28px;padding:10px;position:relative;overflow:hidden}
+svg{width:100%;height:auto;display:block}
+#bgglow{transition:fill 1.2s}
+.liq{transition:fill 1.4s}
+.bubble{animation:rise 2.4s infinite ease-in}
+@keyframes rise{0%{transform:translateY(0);opacity:.9}100%{transform:translateY(-70px);opacity:0}}
+.hero{animation:bob 2.2s ease-in-out infinite;transform-origin:380px 200px}
+@keyframes bob{50%{transform:translateY(-8px) rotate(1.5deg)}}
+.blink{animation:blink 4s infinite;transform-origin:center;transform-box:fill-box}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+.ctl{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;justify-content:center}
+button{font:inherit;border:0;border-radius:999px;padding:10px 18px;color:#fff;font-weight:700;cursor:pointer}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+#b0{background:#e5484d}#b1{background:#2fa66a}#b2{background:#7c4dff}#bp{background:#3b82f6}
+.scale{display:flex;width:100%;max-width:760px;margin-top:12px;border-radius:12px;overflow:hidden;position:relative;height:30px}
+.scale i{flex:1;font-style:normal;font-size:12px;font-weight:700;color:#0008;display:flex;align-items:center;justify-content:center}
+#ptr{position:absolute;top:-4px;width:4px;height:38px;background:var(--ink);border-radius:2px;transition:left 1.4s cubic-bezier(.5,0,.2,1)}
+@media (prefers-reduced-motion:reduce){.hero,.bubble,.blink{animation:none}}
+</style></head><body>
+<h1>პიჰი, pH მეტრი 🧪</h1>
+<p class="sub" id="sub">პიჰი ზომავს, რამდენად მჟავა ან ტუტეა სითხე</p>
+<div class="stage"><svg viewBox="0 0 760 460" role="img" aria-label="pH მეტრი ანიმაციური გმირი">
+<rect id="bgglow" width="760" height="460" rx="20" fill="#2fa66a" opacity=".13"/>
+<!-- beaker -->
+<g transform="translate(470,170)">
+<clipPath id="bc"><path d="M10 40 H170 V230 Q170 250 150 250 H30 Q10 250 10 230Z"/></clipPath>
+<rect class="liq" id="liq" x="0" y="110" width="180" height="150" fill="#2fa66a" clip-path="url(#bc)" opacity=".85"/>
+<g clip-path="url(#bc)"><circle class="bubble" cx="50" cy="230" r="6" fill="#fff" opacity=".6"/><circle class="bubble" style="animation-delay:.8s" cx="95" cy="235" r="4" fill="#fff"/><circle class="bubble" style="animation-delay:1.5s" cx="135" cy="228" r="7" fill="#fff"/></g>
+<path d="M10 40 V230 Q10 250 30 250 H150 Q170 250 170 230 V40" fill="none" stroke="#cfe3ff" stroke-width="6" stroke-linecap="round"/>
+<path d="M0 40 H180" stroke="#cfe3ff" stroke-width="6" stroke-linecap="round"/>
+</g>
+<!-- hero -->
+<g class="hero">
+<path d="M300 330 V262 Q300 245 317 245 H443 Q460 245 460 262 V330" fill="none"/>
+<!-- probe -->
+<rect x="364" y="285" width="32" height="150" rx="16" fill="#cfd8e6"/>
+<ellipse cx="380" cy="440" rx="22" ry="14" fill="#8aa0bd"/>
+<!-- body -->
+<rect x="285" y="60" width="190" height="240" rx="42" fill="#ffb703"/>
+<rect x="285" y="60" width="190" height="240" rx="42" fill="none" stroke="#e08a00" stroke-width="6"/>
+<!-- screen -->
+<rect x="312" y="82" width="136" height="70" rx="14" fill="#0b1626"/>
+<text id="num" x="380" y="132" text-anchor="middle" font-size="48" font-weight="800" fill="#2fa66a" font-family="system-ui,sans-serif">7.0</text>
+<text x="322" y="98" font-size="11" fill="#9fb3cc" font-family="system-ui,sans-serif">pH</text>
+<!-- face -->
+<g class="blink"><ellipse cx="345" cy="192" rx="17" ry="20" fill="#fff"/></g>
+<g class="blink"><ellipse cx="415" cy="192" rx="17" ry="20" fill="#fff"/></g>
+<circle id="pl" cx="347" cy="194" r="8" fill="#12233b"/><circle id="pr" cx="417" cy="194" r="8" fill="#12233b"/>
+<path id="mouth" d="M350 240 Q380 262 410 240" fill="none" stroke="#12233b" stroke-width="6" stroke-linecap="round"/>
+<circle cx="318" cy="225" r="9" fill="#ff8a8a" opacity=".6"/><circle cx="442" cy="225" r="9" fill="#ff8a8a" opacity=".6"/>
+<!-- arms -->
+<path id="arm" d="M285 190 Q250 200 240 230" fill="none" stroke="#e08a00" stroke-width="14" stroke-linecap="round"/>
+<path d="M475 190 Q510 200 520 170" fill="none" stroke="#e08a00" stroke-width="14" stroke-linecap="round"/>
+</g>
+<!-- label -->
+</svg></div>
+<div style="width:100%;max-width:760px;margin-top:12px;text-align:center"><div id="lbl" style="font-size:24px;font-weight:800">სუფთა წყალი – ნეიტრალური</div><div id="say" style="margin-top:4px">ტუტეც არ ვარ, მჟავაც. წყალივით ვარ! 💧</div><div id="chem" style="font-weight:700;margin-top:4px;color:var(--mut)">H⁺ = OH⁻ (წონასწორობა)</div></div>
+<div class="scale" id="scale"></div>
+<div class="ctl" id="ctl"><button id="bp">▶ თავიდან</button></div>
+<script>
+var S=[
+{ph:2.0,c:"#e5484d",n:"ლიმონის წვენი",y:"მჟავა",e:"🍋",t:"უი, ძალიან მჟავეა! ტუჩები მეკუმშება 😖",chem:"H⁺ > OH⁻ (ბევრი წყალბადის იონი)",m:"M350 255 Q380 225 410 255"},
+{ph:2.9,c:"#ef6a3a",n:"ძმარი",y:"მჟავა",e:"🧴",t:"ძმარი მჟავეა და სალათს გემოს აძლევს! 🥗",chem:"H⁺ > OH⁻ (ბევრი წყალბადის იონი)",m:"M350 253 Q380 230 410 253"},
+{ph:5.0,c:"#b8860b",n:"შავი ყავა",y:"სუსტი მჟავა",e:"☕",t:"ოდნავ მჟავე ვარ, დილით გამაღვიძებელი! ☕",chem:"H⁺ ოდნავ მეტია, ვიდრე OH⁻",m:"M350 250 Q380 240 410 250"},
+{ph:7.0,c:"#2fa66a",n:"სუფთა წყალი",y:"ნეიტრალური",e:"💧",t:"ტუტეც არ ვარ, მჟავაც. წყალივით ვარ! 💧",chem:"H⁺ = OH⁻ (წონასწორობა)",m:"M350 240 Q380 262 410 240"},
+{ph:8.3,c:"#26a69a",n:"სასმელი სოდა",y:"სუსტი ტუტე",e:"🥄",t:"სოდა ოდნავ ტუტეა და ცომს ბუქნას უკეთებს! 🍰",chem:"OH⁻ ოდნავ მეტია, ვიდრე H⁺",m:"M347 238 Q380 266 413 238"},
+{ph:10.0,c:"#4169e1",n:"საპონი",y:"ტუტე",e:"🧼",t:"საპონივით სუფთა ვარ! ✨",chem:"H⁺ < OH⁻ (ბევრი ჰიდროქსილის იონი)",m:"M345 235 Q380 275 415 235"},
+{ph:11.5,c:"#7c4dff",n:"ამიაკის საწმენდი",y:"ძლიერი ტუტე",e:"🧽",t:"ძლიერი ტუტე ვარ, ხელით ნუ მომეხები! ⚠️",chem:"H⁺ << OH⁻ (ძალიან ბევრი ჰიდროქსილი)",m:"M345 235 Q380 275 415 235"}
+];var S0=[
+{ph:2.0,c:"#e5484d",n:"მჟავა",t:"უი, ძალიან მჟავეა! ლიმონის წვენივით 🍋",chem:"H⁺ > OH⁻  (ბევრი წყალბადის იონი)",m:"M350 255 Q380 225 410 255",px:0},
+{ph:7.0,c:"#2fa66a",n:"ნეიტრალური",t:"ტუტეც არ ვარ, მჟავაც. წყალივით ვარ! 💧",chem:"H⁺ = OH⁻  (წონასწორობა)",m:"M350 240 Q380 262 410 240",px:0},
+{ph:12.5,c:"#7c4dff",n:"ტუტე",t:"სუფთავი, საპნიანი, ტუტე გარემო! 🧼",chem:"H⁺ < OH⁻  (ბევრი ჰიდროქსილი)",m:"M345 235 Q380 275 415 235",px:0}];
+var cols=["#e5484d","#ef6a3a","#f59e0b","#d4c516","#8bc34a","#3fb56a","#2fa66a","#26a69a","#2196c9","#4169e1","#6a4de0","#7c4dff","#8e3dd1","#a02ca8"];
+var sc=document.getElementById("scale");
+for(var i=0;i<14;i++){var d=document.createElement("i");d.style.background=cols[i];d.textContent=i+1;sc.appendChild(d)}
+sc.insertAdjacentHTML("beforeend",'<div id="ptr"></div>');
+var $=function(x){return document.getElementById(x)},cur=7,tm=[],raf;
+function show(k){var s=S[k];
+ $("liq").style.fill=s.c;$("bgglow").style.fill=s.c;$("lbl").textContent=s.n+" – "+s.y;$("lbl").style.color=s.c;
+ $("say").textContent=s.t;$("chem").textContent=s.chem;$("mouth").setAttribute("d",s.m);
+ $("ptr").style.left="calc("+((s.ph-.5)/14*100)+"% - 2px)";
+ var from=cur,to=s.ph,t0=performance.now();cancelAnimationFrame(raf);
+ (function f(t){var p=Math.min(1,(t-t0)/1400),e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;cur=from+(to-from)*e;
+  $("num").textContent=cur.toFixed(1);$("num").style.fill=s.c;if(p<1)raf=requestAnimationFrame(f)})(t0);
+ var dx=s.ph<6?-3:s.ph>8?3:0;$("pl").setAttribute("cx",347+dx);$("pr").setAttribute("cx",417+dx);}
+function play(){tm.forEach(clearTimeout);tm=[];[3,0,1,2,3,4,5,6,3].forEach(function(k,i){tm.push(setTimeout(function(){show(k)},i*3200))})}
+function manual(k){tm.forEach(clearTimeout);show(k)}
+S.forEach(function(s,k){var b=document.createElement("button");b.textContent=s.e+" "+s.n;b.style.background=s.c;b.onclick=function(){manual(k)};$("ctl").appendChild(b)});$("bp").onclick=play;
+$("ptr").style.left="calc(46.4% - 2px)";play();
+</script></body></html>
